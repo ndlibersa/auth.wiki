@@ -38,6 +38,31 @@ Install database tables
 2. Open SQL file in /coral/auth/install/create_tables_data.sql and replace _DATABASE_NAME_ with your new database schema name
 3. Run SQL file
 
+Update /admin/configuration.ini
+
+_**Important:** First rename /admin/configuration_sample.ini to /admin/configuration.ini_
+
+1. Under [settings]
+     a. timeout= , length of time (in seconds) the user remains logged in
+2. Under [database]
+     a. type=mysql , currently only MySQL is supported but other database types could be supported if modifications to the generic database classes are made
+     b. host= , MySQL server - could be localhost as well
+     c. name= , database name (for example, coral_resources_prod)
+     d. username= , recommended to have a single user with select, update, insert, delete access to all coral modules
+     e. password= , password for above mentioned user
+3. Be sure to add .htaccess file and remove the /install/ directory once complete for security reasons
+4. When installing multiple modules for interoperability you may see errors from either module until all modules are installed
+
+### Setting up and using Authentication module for the first time
+
+After installation a single default user will be set up with the username coral and password admin. In
+your browser, visit the page /coral/auth/admin.php to add your username/password and set yourself
+(or anyone else) as ‘admin’. The ‘admin’ users will be able to add, edit and delete users in
+Authentication. Once you have another ‘admin’ user set up you can delete the original coral/admin
+user.
+
+_**Important:**_ Your usernames should always match the usernames in other CORAL modules for proper privileges. Note that after the CORAL Authentication install the only user set up is ‘coral’. Be sure to add all other users from other modules on the CORAL Authentication Admin page – link is at the bottom of
+the login page.
 
 
 _**Page Under Construction**_

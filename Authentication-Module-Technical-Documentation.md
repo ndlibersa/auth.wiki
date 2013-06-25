@@ -64,5 +64,31 @@ user.
 _**Important:**_ Your usernames should always match the usernames in other CORAL modules for proper privileges. Note that after the CORAL Authentication install the only user set up is ‘coral’. Be sure to add all other users from other modules on the CORAL Authentication Admin page – link is at the bottom of
 the login page.
 
+### Using Authentication with other CORAL Modules
 
-_**Page Under Construction**_
+CORAL Authentication should be installed before this point, and all of your users from the other CORAL
+Modules should be added to CORAL Authentication. If you already have other CORAL modules installed and wish to switch to CORAL Authentication, you will need to add the following to each config file - /coral/module_name/admin/configuration.ini under [settings]
+
+authModule=Y
+authDatabaseName=coral_auth_prod
+
+You can leave the remoteAuthVariableName alone.
+
+Users will still need to be set up in each module separately because of varying permissions for each. In
+Organizations and Resources any users in CORAL Authentication will be set up as view only users if they
+are not already set up. In Usage and Licensing users must be set up explicitly for access. The username
+in the CORAL module and CORAL Authentication need to match.
+
+You also will probably want to add a ‘logout’ link to your modules pages. You can either download the
+new /coral/modulename/templates/header.php or you can make the following manual change:
+
+Around line 85, replace the following line:
+
+<br /><span style='color:red;font-size:90%;'>&nbsp;</span>
+
+With the following line:
+
+<br /><?php if($config->settings->authModule == 'Y'){ echo "<a href='" . $coralURL .
+"auth/?logout'>logout</a>"; } ?>
+
+If you find yourself with mis-matching users (i.e. only the ‘coral’ user in auth but only other users in the remaining modules), you should go into CORAL Authentication as your ‘admin’ user (coral/admin by default), go into the Admin page, and add the usernames to match the other modules.

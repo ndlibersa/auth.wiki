@@ -84,11 +84,11 @@ new /coral/modulename/templates/header.php or you can make the following manual 
 
 Around line 85, replace the following line:
 
-<br /><span style='color:red;font-size:90%;'>&nbsp;</span>
+\<br />\<span style='color:red;font-size:90%;'>\&nbsp;\</span>
 
 With the following line:
 
-<br /><?php if($config->settings->authModule == 'Y'){ echo "<a href='" . $coralURL .
-"auth/?logout'>logout</a>"; } ?>
+\<br />\<?php if($config->settings->authModule == 'Y'){ echo "\<a href='" . $coralURL .
+"auth/?logout'>logout\</a>"; } ?>
 
 If you find yourself with mis-matching users (i.e. only the ‘coral’ user in auth but only other users in the remaining modules), you should go into CORAL Authentication as your ‘admin’ user (coral/admin by default), go into the Admin page, and add the usernames to match the other modules.

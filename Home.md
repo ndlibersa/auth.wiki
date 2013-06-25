@@ -1,1 +1,1 @@
-Welcome to the auth module wiki!
+Welcome to the Authentication module wiki!

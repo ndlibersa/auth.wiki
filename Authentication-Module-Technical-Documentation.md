@@ -35,12 +35,12 @@ _Be sure to remove the /install/ directory once installation is complete_
 Install database tables
 
 1. Create new database schema (recommended name is coral_auth_prod)
-2. Open SQL file in /coral/auth/install/create_tables_data.sql and replace \_DATABASE_NAME_ with your new database schema name
+2. Open SQL file in /coral/auth/install/create_tables_data.sql and replace `_DATABASE_NAME_` with your new database schema name
 3. Run SQL file
 
 Update /admin/configuration.ini
 
-_**Important:** First rename /admin/configuration_sample.ini to /admin/configuration.ini_
+_**Important:** First rename `/admin/configuration_sample.ini` to `/admin/configuration.ini`_
 
 1. Under [settings]
      a. timeout= , length of time (in seconds) the user remains logged in

@@ -40,7 +40,7 @@ Install database tables
 
 Update `/admin/configuration.ini`
 
-_**Important:** First rename `/admin/configuration_sample.ini` to `/admin/configuration.ini`_
+_**Important:**_ First rename `/admin/configuration_sample.ini` to `/admin/configuration.ini`
 
 1. Under [settings]
      1. timeout= , length of time (in seconds) the user remains logged in

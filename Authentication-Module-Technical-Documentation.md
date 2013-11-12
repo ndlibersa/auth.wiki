@@ -8,9 +8,9 @@ _**Note:** The majority of technical details are the same as in the [CORAL Techn
 
 **Database**
 
-The recommended name for the auth database is coral_auth_prod. If you have created a “coral” user
+The recommended name for the auth database is `coral_auth_prod`. If you have created a “coral” user
 for your other modules, it should have select, insert, update and delete privileges to the
-coral_auth_prod. If you are using different users for your other CORAL installs, you will need to make
+`coral_auth_prod`. If you are using different users for your other CORAL installs, you will need to make
 sure that all of your other users have select access to the new authentication database.
 
 For the authentication data model and the MySQL Workbench file, refer to
@@ -34,22 +34,22 @@ _Be sure to remove the /install/ directory once installation is complete_
 
 Install database tables
 
-1. Create new database schema (recommended name is coral_auth_prod)
-2. Open SQL file in /coral/auth/install/create_tables_data.sql and replace `_DATABASE_NAME_` with your new database schema name
+1. Create new database schema (recommended name is `coral_auth_prod`)
+2. Open SQL file in `/coral/auth/install/create_tables_data.sql` and replace `_DATABASE_NAME_` with your new database schema name
 3. Run SQL file
 
-Update /admin/configuration.ini
+Update `/admin/configuration.ini`
 
 _**Important:** First rename `/admin/configuration_sample.ini` to `/admin/configuration.ini`_
 
 1. Under [settings]
-     a. timeout= , length of time (in seconds) the user remains logged in
+     1. timeout= , length of time (in seconds) the user remains logged in
 2. Under [database]
-     a. type=mysql , currently only MySQL is supported but other database types could be supported if modifications to the generic database classes are made
-     b. host= , MySQL server - could be localhost as well
-     c. name= , database name (for example, coral_resources_prod)
-     d. username= , recommended to have a single user with select, update, insert, delete access to all coral modules
-     e. password= , password for above mentioned user
+     1. type=mysql , currently only MySQL is supported but other database types could be supported if modifications to the generic database classes are made
+     1. host= , MySQL server - could be localhost as well
+     1. name= , database name (for example, `coral_resources_prod`)
+     1. username= , recommended to have a single user with select, update, insert, delete access to all coral modules
+     1. password= , password for above mentioned user
 3. Be sure to add .htaccess file and remove the /install/ directory once complete for security reasons
 4. When installing multiple modules for interoperability you may see errors from either module until all modules are installed
 
@@ -67,12 +67,14 @@ the login page.
 ### Using Authentication with other CORAL Modules
 
 CORAL Authentication should be installed before this point, and all of your users from the other CORAL
-Modules should be added to CORAL Authentication. If you already have other CORAL modules installed and wish to switch to CORAL Authentication, you will need to add the following to each config file - /coral/module_name/admin/configuration.ini under [settings]
+Modules should be added to CORAL Authentication. If you already have other CORAL modules installed and wish to switch to CORAL Authentication, you will need to add the following to each config file - `/coral/module_name/admin/configuration.ini` under [settings]
 
+```
 authModule=Y
 authDatabaseName=coral_auth_prod
+```
 
-You can leave the remoteAuthVariableName alone.
+You can leave the `remoteAuthVariableName` alone.
 
 Users will still need to be set up in each module separately because of varying permissions for each. In
 Organizations and Resources any users in CORAL Authentication will be set up as view only users if they
@@ -80,15 +82,15 @@ are not already set up. In Usage and Licensing users must be set up explicitly f
 in the CORAL module and CORAL Authentication need to match.
 
 You also will probably want to add a ‘logout’ link to your modules pages. You can either download the
-new /coral/modulename/templates/header.php or you can make the following manual change:
+new `/coral/modulename/templates/header.php` or you can make the following manual change:
 
 Around line 85, replace the following line:
 
-\<br />\<span style='color:red;font-size:90%;'>\&nbsp;\</span>
+`<br /><span style='color:red;font-size:90%;'>&nbsp;</span>`
 
 With the following line:
 
-\<br />\<?php if($config->settings->authModule == 'Y'){ echo "\<a href='" . $coralURL .
-"auth/?logout'>logout\</a>"; } ?>
+`<br /><?php if($config->settings->authModule == 'Y'){ echo "<a href='" . $coralURL .
+"auth/?logout'>logout</a>"; } ?>`
 
-If you find yourself with mis-matching users (i.e. only the ‘coral’ user in auth but only other users in the remaining modules), you should go into CORAL Authentication as your ‘admin’ user (coral/admin by default), go into the Admin page, and add the usernames to match the other modules.
+If you find yourself with mismatching users (i.e. only the ‘coral’ user in auth but only other users in the remaining modules), you should go into CORAL Authentication as your ‘admin’ user (coral/admin by default), go into the Admin page, and add the usernames to match the other modules.

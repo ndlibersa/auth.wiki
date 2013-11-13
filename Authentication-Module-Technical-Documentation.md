@@ -43,15 +43,20 @@ Update `/admin/configuration.ini`
 _**Important:**_ First rename `/admin/configuration_sample.ini` to `/admin/configuration.ini`
 
 1. Under [settings]
-     1. timeout= , length of time (in seconds) the user remains logged in
-2. Under [database]
-     1. type=mysql , currently only MySQL is supported but other database types could be supported if modifications to the generic database classes are made
-     1. host= , MySQL server - could be localhost as well
-     1. name= , database name (for example, `coral_resources_prod`)
-     1. username= , recommended to have a single user with select, update, insert, delete access to all coral modules
-     1. password= , password for above mentioned user
-3. Be sure to add .htaccess file and remove the /install/ directory once complete for security reasons
-4. When installing multiple modules for interoperability you may see errors from either module until all modules are installed
+     1. timeout=  
+length of time (in seconds) the user remains logged in
+1. Under [database]
+     1. type=mysql  
+currently only MySQL is supported but other database types could be supported if modifications to the generic database classes are made
+     1. host=  
+MySQL server - could be localhost as well
+     1. name=  
+database name (for example, `coral_resources_prod`)
+     1. username=  
+recommended to have a single user with select, update, insert, delete access to all coral modules
+     1. password=  
+password for above mentioned user
+1. For security reasons, remove the `/install/` directory once the installation is complete
 
 ### Setting up and using Authentication module for the first time
 

@@ -26,9 +26,9 @@ graphics for each module, similar to the landing page on the CORAL demo website.
 
 **Web Installation**
 
-Visit http://.../coral/auth/install/ and follow instructions on the screen
+Visit `http://.../coral/auth/install/` and follow instructions on the screen
 
-_Be sure to remove the /install/ directory once installation is complete_
+_Be sure to remove the `/install/` directory once installation is complete_
 
 **Manual Installation**
 

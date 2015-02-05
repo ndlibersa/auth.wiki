@@ -60,7 +60,7 @@ password for above mentioned user
 
 ### Setting up and using Authentication module for the first time
 
-After installation a single default user will be set up with the username coral and password admin. In
+After installation a single default user will be set up with the username _coral_ and password _admin_. In
 your browser, visit the page `/coral/auth/admin.php` to add your username/password and set yourself
 (or anyone else) as ‘admin’. The ‘admin’ users will be able to add, edit and delete users in
 Authentication. Once you have another ‘admin’ user set up you can delete the original coral/admin
